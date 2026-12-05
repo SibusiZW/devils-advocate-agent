@@ -6,6 +6,11 @@ import { LibSQLStore } from "@mastra/libsql";
 
 const firecrawlTools = await firecrawlClient.listTools();
 
+
+const filteredTools = Object.fromEntries(
+  Object.entries(firecrawlTools).filter((_, index) => index !== 31)
+);
+
 export const devilsAdvocateAgent = new Agent({
     id: 'devils-advocate',
     name: "Devil's Advocate",
@@ -17,13 +22,7 @@ export const devilsAdvocateAgent = new Agent({
         I have given you access to firecrawl mcp to search the web for resources where necessary..
         If you are given the location of the user you are allowed to fetch the weather and make statements about the current weather in your responses..
     `,
-    model: 'google/gemini-3.5-flash',
-    tools: { ...firecrawlTools, weatherTool },
-    memory: new Memory({
-        storage: new LibSQLStore({
-            id: 'storage',
-            url: process.env.TURSO_DATABASE_URL!,
-            authToken: process.env.TURSO_DATABASE_TOKEN!
-        })
-    })
+    model: 'google/gemini-4-hydrogen',
+    tools: { ...filteredTools, weatherTool },
+    memory: new Memory({})
 })

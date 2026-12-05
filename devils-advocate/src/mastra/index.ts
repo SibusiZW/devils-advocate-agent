@@ -1,10 +1,14 @@
 import { Mastra } from "@mastra/core";
 import { devilsAdvocateAgent } from "./agents/devils-advocate-agent";
 import { criticismWorkflow } from "./workflows/criticism-workflow";
-import { VercelDeployer } from '@mastra/deployer-vercel';
+import { LibSQLStore } from "@mastra/libsql";
 
 export const mastra = new Mastra({
   agents: { devilsAdvocateAgent },
   workflows: { criticismWorkflow },
-  deployer: new VercelDeployer()
+  storage: new LibSQLStore({
+    id: 'storage',
+    url: process.env.TURSO_DATABASE_URL!,
+    authToken: process.env.TURSO_DATABASE_TOKEN!
+  })
 })

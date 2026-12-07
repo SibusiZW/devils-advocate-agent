@@ -17,6 +17,7 @@
     "node": ">=22.13.0"
   },
   "dependencies": {
+    "@mastra/ai-sdk": "^1.12.2",
     "@mastra/core": "^1.87.0",
     "@mastra/deployer-vercel": "^1.2.38",
     "@mastra/duckdb": "1.6.2",

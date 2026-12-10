@@ -25,9 +25,9 @@ export const mastra = new Mastra({
 
     apiRoutes: [
       chatRoute({
-        path: '/chat/:agentId',
-        version: "v7",
-        //agent: 'devils-advocate'
+        path: '/chat',
+        agent: 'devils-advocate',
+        version: "v7"
       })
     ]
   }
